@@ -34,14 +34,14 @@ jobs:
       id-token: write
 
     steps:
-      - uses: actions/checkout@v6.0.2
+      - uses: actions/checkout@v7.0.0
         with:
           fetch-depth: 0
           fetch-tags: true
         #https://github.com/actions/setup-dotnet
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v5.2.0
+        uses: actions/setup-dotnet@v5.3.0
         with:
           dotnet-version: ${{ inputs.Dotnet_Version }}
           #global-json-file: global.json
@@ -101,7 +101,7 @@ jobs:
 
       # Create Release
       - name: Release
-        uses: softprops/action-gh-release@v2.6.1
+        uses: softprops/action-gh-release@v3.0.1
         if: ${{ inputs.Enable_Release == 'true' || inputs.Enable_Nuget_Release == 'true' }}
         continue-on-error: true
         with:
